@@ -156,6 +156,15 @@ async function download(format){
  }catch(e){toast('PNG не сохранился. Попробуйте SVG.')}
  finally{setTimeout(()=>URL.revokeObjectURL(src),1000)}
 }
+let shareTarget = {url:'',label:''};
+function selectShareScope(what){
+ const all=what==='all';
+ hrefToShare=all?address({section:'collection'}):shareTarget.url;
+ $('#shareURL').value=hrefToShare;
+ $('#shareTxt').textContent=all?'Все четыре названия и 16 логотипов':shareTarget.label;
+ $('#telegramShare').href='https://t.me/share/url?url='+encodeURIComponent(hrefToShare);
+ $$('#shareScope button').forEach(button=>button.setAttribute('aria-pressed',String(what===button.dataset.scope)));
+}
 function share(list=false){
  let label,url;
  if(list&&favourites.length){label='Избранные логотипы · '+favourites.length;url=address({set:favourites,color:libTone})}
@@ -166,7 +175,10 @@ function share(list=false){
   if(!set?.length)set=null;
   label=set?'Подборка логотипов · '+set.length:'Все 16 логотипов';url=address({set,color:libTone,section:set?undefined:'collection'});
  } else{label=pick(id)+' · '+labels[medium];url=address({one:id,media:medium,color:tone})}
- hrefToShare=url;$('#shareTxt').textContent=label;$('#shareURL').value=url;
+ shareTarget={url,label};
+ $('#shareScope').hidden=url===address({section:'collection'});
+ $('#shareScope [data-scope=view]').textContent=$('#compareDialog').open?'Эта пара':url.includes('list=')?'Подборка':url.includes('#insight')?'Ориентиры':url.includes('#collection')?'Текущий фон':'Этот вариант';
+ selectShareScope('view');
  $('#systemShare').hidden=!navigator.share;
  $('#shareDialog').showModal();$('#shareURL').focus();$('#shareURL').select();
 }
@@ -205,6 +217,7 @@ document.addEventListener('click',async e=>{
   e.preventDefault();const pos=b.getAttribute('href').slice(1);
   if(pos==='collection'){filter='all';renderGrid()}jump(pos);return;
  }
+ if(d.scope){selectShareScope(d.scope);return}
  if(d.company!=null){choose(last[Number(d.company)]);refocus($('[data-company="'+d.company+'"]'));return}
  if(d.choice){choose(d.choice);refocus($('[data-choice="'+d.choice+'"]'));return}
  if(d.see){

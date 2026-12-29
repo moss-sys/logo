@@ -99,7 +99,16 @@
 </dialog>
 <dialog id="shareDialog" class="smallDialog" aria-labelledby="shareTitle">
  <div class="modalTop"><h2 id="shareTitle">Ссылка на просмотр</h2><button class="tool close" data-action="close" aria-label="Закрыть"><i data-icon="close"></i></button></div>
- <div class="shareBody"><p id="shareTxt"></p><input id="shareURL" type="text" readonly aria-label="Ссылка"><div class="shareBtns"><button class="btn primary" data-action="copy"><i data-icon="copy"></i>Скопировать</button><button class="btn" id="systemShare" data-action="system" hidden>Поделиться</button></div></div>
+ <div class="shareBody">
+  <div class="tones" id="shareScope" role="group" aria-label="Что отправить"><button data-scope="view" aria-pressed="true">Текущий вид</button><button data-scope="all" aria-pressed="false">Все 16 логотипов</button></div>
+  <p id="shareTxt" aria-live="polite"></p>
+  <input id="shareURL" type="text" readonly aria-label="Ссылка">
+  <div class="shareBtns">
+  <button class="btn primary" data-action="copy"><i data-icon="copy"></i>Скопировать</button>
+  <a id="telegramShare" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Выбрать чат в Telegram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 11l8 3 3 8 9-19Z"/><path d="M10 14 22 3"/></svg>Telegram</a>
+  </div>
+  <button class="inlineLink" id="systemShare" data-action="system" hidden>Другие способы отправки</button>
+ </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript>Для сравнения включите JavaScript или <a href="album.pdf">откройте альбом PDF</a>.</noscript>
