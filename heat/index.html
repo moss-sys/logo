@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141517">
-<meta name="description" content="Теплоснабжение нового квартала. Три ракурса одной 3D-модели, разрез улицы и короткая анимация с пояснениями.">
+<meta name="description" content="От действующего теплового пункта к дому и обратно. Как в модели сети проверяют дополнительную нагрузку.">
 <meta property="og:title" content="Теплоснабжение квартала · 3D">
 <meta property="og:description" content="Сравнить три ракурса и проследить путь воды от теплового пункта до квартиры и обратно.">
 <meta property="og:image" content="https://moss-sys.github.io/logo/heat/media/cover.jpg">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
 <title>Теплоснабжение квартала · Эскизы</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23df2430' d='M16 0 32 16 16 32 0 16Z'/%3E%3Cpath fill='white' d='M7 16 16 7 25 16 21 20 16 15 11 20Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script src="../identity.js" defer></script>
-<script src="axes.js" defer></script>
-<script src="review.js" defer></script>
+<link rel="stylesheet" href="style.css?rev=f928f2e3a2">
+<script src="../identity.js?rev=14dbf960e1" defer></script>
+<script src="axes.js?rev=87b8a1c39b" defer></script>
+<script src="review.js?rev=3f7f9c0631" defer></script>
+<script src="../networks.js?rev=3e90aeb410" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,7 +45,7 @@
 <main>
 <section id="look" aria-labelledby="heading" class="layout">
 <div class="sideText">
-<div class="kicker"><i></i>Эскизы сайта</div>
+<div class="kicker"><i></i>Действующий ЦТП · пример</div>
 <h1 id="heading">Теплоснабжение <br>квартала</h1>
 </div>
 <div class="sideControls">
@@ -73,7 +74,7 @@
 <div class="filmHead"><div class="kicker"><i></i>Анимация · 24 секунды</div><h2 id="filmTitle">Как работает теплоснабжение</h2></div>
 <div class="cinema">
 <div id="playerBlock"><div class="player">
-<video id="movie" playsinline preload="none" muted poster="media/station.webp" aria-label="От теплообменника к дому и обратно. Анимация с пояснениями на русском языке."></video>
+<video id="movie" playsinline preload="none" muted poster="media/station.webp?rev=3e976958a3" aria-label="От теплообменника к дому и обратно. Анимация с пояснениями на русском языке."></video>
 <button type="button" id="start" aria-label="Смотреть ролик"><svg class="ic"><use href="#play"/></svg></button>
 </div>
 <div class="movieTools">
@@ -83,7 +84,7 @@
 <span>0:24</span>
 <button id="fullMovie" class="iconBtn" aria-label="Видео на весь экран"><svg class="ic"><use href="#expand"/></svg></button>
 </div></div>
-<div class="chapters"><h3>Этапы</h3><div id="chapters"></div><a id="saveMovie" class="under" download="Теплоснабжение квартала.mp4" href="media/heat.mp4"><svg class="ic"><use href="#download"/></svg>Скачать MP4</a></div>
+<div class="chapters"><h3>Этапы</h3><div id="chapters"></div><a id="saveMovie" class="under" download="Теплоснабжение квартала.mp4" href="media/heat.mp4?rev=3e976958a3"><svg class="ic"><use href="#download"/></svg>Скачать MP4</a></div>
 </div>
 <div class="transcript" id="words"></div>
 </section>
@@ -94,9 +95,9 @@
 <details id="technical">
 <summary>Что показано на схеме <svg class="ic"><use href="#drop"/></svg></summary>
 <div class="explain">
-<div><h3>От сети до квартиры</h3><p>В центральном тепловом пункте (ЦТП) вода из городской сети передаёт тепло через пластины теплообменника. В другом контуре циркулирует вода системы отопления квартала. От ЦТП она идёт к дому по подающей трубе, отдаёт часть тепла через радиаторы и возвращается по обратной трубе.</p><p>Показана одна ветка сети. Для разреза скрыты часть грунта, стен и перекрытий. Красные стрелки ведут от ЦТП к дому, голубые — обратно. Цвет и скорость подсветки условны. В реальной сети вода движется по обеим трубам одновременно.</p></div>
-<div><h3>Работа инженерного бюро</h3><p>Чтобы оценить возможность подключения, инженеры собирают данные о сети и тепловой нагрузке дома. В расчётной модели проверяют расходы воды и напор. Затем сравнивают варианты подключения и определяют, где может потребоваться реконструкция.</p><p>Это иллюстрация на условном квартале. Размеры труб, состав оборудования и режимы конкретного объекта определяют расчётом.</p></div>
-<div><h3>Материалы для сверки</h3><p class="references"><a href="https://helpeng.ru/public/normdoc/sp-new/sp_124.13330.2012.pdf#page=66" target="_blank" rel="noopener">СП 124.13330.2012 «Тепловые сети» ↗</a><a href="https://www.logika-consortium.ru/engineering/experience/rekonstruktsiya-tstp-2/" target="_blank" rel="noopener">Тепловой пункт в Петербурге ↗</a><a href="https://sibgenco.online/news/element/remonty-novosibirskikh-teplosetey-v-10-foto/" target="_blank" rel="noopener">Ремонт тепловых сетей в фотографиях ↗</a><a href="https://www.politerm.ru/products/thermo/zuluthermo/" target="_blank" rel="noopener">Моделирование режимов сети ↗</a></p></div>
+<div><h3>От сети до квартиры</h3><p>В действующем центральном тепловом пункте (ЦТП) вода из городской сети передаёт тепло через пластины теплообменника. В другом контуре циркулирует вода системы отопления квартала. От ЦТП она идёт к дому по подающей трубе, отдаёт часть тепла через радиаторы и возвращается по обратной трубе.</p><p>Показана одна ветка сети. Для разреза скрыты часть грунта, стен и перекрытий. Красные стрелки ведут от ЦТП к дому, голубые — обратно. Цвет и скорость подсветки условны. В реальной сети вода движется по обеим трубам одновременно.</p></div>
+<div><h3>Работа инженерного бюро</h3><p>На модели действующей сети инженеры проверяют, что изменится, если подключить ещё один дом. Для этого нужны режимы работы сети и расчётная нагрузка нового здания. В расчётной модели проверяют расходы воды и напор. Затем сравнивают варианты подключения и определяют, где может потребоваться реконструкция.</p><p>Показан условный квартал с уже построенным ЦТП. Для нового дома схему присоединения и размещение теплового пункта выбирают отдельно по техническим условиям и действующим нормам. Арматура, дренажи и компенсация расширения труб показаны не полностью.</p></div>
+<div><h3>Материалы для сверки</h3><p class="references"><a href="https://meganorm.ru/mega_doc/norm_update_01062026/metodika/0/sp_510_1325800_2022_svod_pravil_teplovye_punkty_i_sistemy.html" target="_blank" rel="noopener">СП 510.1325800.2022, пп. 5.6 и 6.2 ↗</a><a href="https://meganorm.ru/mega_doc/dop_fire/postanovlenie_arbitrazhnogo_suda_severo-zapadnogo_okruga_ot_211/0/sp_124_13330_2012_svod_pravil_teplovye_seti.html" target="_blank" rel="noopener">СП 124.13330.2012 «Тепловые сети» ↗</a><a href="https://www.logika-consortium.ru/engineering/experience/rekonstruktsiya-tstp-2/" target="_blank" rel="noopener">Тепловой пункт в Петербурге ↗</a><a href="https://sibgenco.online/news/element/remonty-novosibirskikh-teplosetey-v-10-foto/" target="_blank" rel="noopener">Ремонт тепловых сетей в фотографиях ↗</a><a href="https://www.politerm.ru/products/thermo/zuluthermo/" target="_blank" rel="noopener">Моделирование режимов сети ↗</a></p></div>
 </div>
 </details>
 </main>
@@ -113,5 +114,5 @@
 <button class="iconBtn" id="minusZ" aria-label="Уменьшить"><svg class="ic"><use href="#minus"/></svg></button><button id="resetZ" title="Вернуть исходный размер">100%</button><button class="iconBtn" id="plusZ" aria-label="Увеличить"><svg class="ic"><use href="#plus"/></svg></button>
 <button class="iconBtn" id="nextZ" aria-label="Следующий кадр"><svg class="ic"><use href="#next"/></svg></button>
 </div></dialog>
-<noscript>Для сравнения включите JavaScript. <a href="media/evening.webp">Открыть вечерний вид</a> · <a href="media/heat.mp4">Открыть фильм</a></noscript>
+<noscript>Для сравнения включите JavaScript. <a href="media/evening.webp?rev=3e976958a3">Открыть вечерний вид</a> · <a href="media/heat.mp4?rev=3e976958a3">Открыть фильм</a></noscript>
 </body></html>

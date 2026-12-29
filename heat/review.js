@@ -19,7 +19,7 @@ const chapters=[
  [20,'Схема теплоснабжения','Инженеры сравнивают варианты подключения и отмечают на схеме участки, где нужна реконструкция.']
 ];
 const library=window.HEAT_MEDIA||{};
-const urlFor=(base)=>library[base]||'media/'+base;
+const urlFor=(base)=>library[base]||'media/'+base+'?rev=3e976958a3';
 const img=i=>urlFor(all[i][0]+'.webp');
 const publicURL='https://moss-sys.github.io/logo/heat/';
 const params=new URLSearchParams(location.search);
