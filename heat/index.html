@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141517">
+<meta name="description" content="Теплоснабжение нового квартала. Три ракурса одной 3D-модели, разрез улицы и короткая анимация с пояснениями.">
+<meta property="og:title" content="Теплоснабжение квартала · 3D">
+<meta property="og:description" content="Сравнить три ракурса и проследить путь воды от теплового пункта до квартиры и обратно.">
+<meta property="og:image" content="https://moss-sys.github.io/logo/heat/media/cover.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+<title>Теплоснабжение квартала · Эскизы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23df2430' d='M16 0 32 16 16 32 0 16Z'/%3E%3Cpath fill='white' d='M7 16 16 7 25 16 21 20 16 15 11 20Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="../identity.js" defer></script>
+<script src="axes.js" defer></script>
+<script src="review.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.8 10.6 15.3 6.5m-7.5 6.9 7.5 4.1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.8c0-1.6 1.1-2.2 2.45-1.36l12 7.17c1.26.74 1.26 2.03 0 2.78l-12 7.17c-1.35.84-2.45.25-2.45-1.36Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4c0-1-.9-1.5-2-1.5H5c-1.7 0-2.5.8-2.5 2.4V14c0 1.2.7 2 2 2H5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="m6.8 10.3 5.2 5.1 5.2-5.1M12 15V3m-9 13v5h18v-5"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</defs></svg>
+<div class="shell">
+<header class="mast">
+<button type="button" class="brandChoice" id="changeBrand" title="Примерить другой логотип" aria-label="Выбрать логотип"><span id="brand"></span><svg class="ic"><use href="#drop"/></svg></button>
+<nav aria-label="Режим просмотра">
+<button data-tab="look">Ракурсы</button><button data-tab="compare">Сравнить</button><button data-tab="film">Анимация</button>
+</nav>
+<button type="button" class="soft share" id="share"><svg class="ic"><use href="#shareIcon"/></svg>Поделиться</button>
+</header>
+<main>
+<section id="look" aria-labelledby="heading" class="layout">
+<div class="sideText">
+<div class="kicker"><i></i>Эскизы сайта</div>
+<h1 id="heading">Теплоснабжение <br>квартала</h1>
+</div>
+<div class="sideControls">
+<div class="picks" id="picks" role="group" aria-label="Выбрать ракурс"></div>
+<button class="red playMain" data-play><svg class="ic"><use href="#play"/></svg>Как это работает<span>0:24</span></button>
+</div>
+<div class="viewer">
+<div class="framebar">
+<button class="toggle" aria-pressed="false" data-scheme><i aria-hidden="true"></i>Показать схему</button>
+<div class="littleBtns">
+<button class="iconBtn" type="button" id="backShot" title="Предыдущий ракурс" aria-label="Предыдущий ракурс"><svg class="ic flip"><use href="#next"/></svg></button>
+<span id="pos" aria-live="polite"></span>
+<button class="iconBtn" type="button" id="nextShot" title="Следующий ракурс" aria-label="Следующий ракурс"><svg class="ic"><use href="#next"/></svg></button>
+<button class="iconBtn" id="expandShot" type="button" title="Развернуть изображение" aria-label="Развернуть изображение"><svg class="ic"><use href="#expand"/></svg></button>
+</div></div>
+<button class="plate" type="button" id="big" aria-label="Увеличить изображение"></button>
+<div class="caption"><div id="describe"></div><div class="legend" hidden><span><b>→</b> Подача</span><span><b>←</b> Обратная линия</span></div><a id="saveShot" class="under" download><svg class="ic"><use href="#download"/></svg><span>Скачать</span></a></div>
+</div>
+</section>
+<section id="compare" hidden>
+<div class="topline"><div><div class="kicker"><i></i>Один квартал</div><h2>Сравнение ракурсов</h2></div><button class="toggle" aria-pressed="false" data-scheme><i></i>Показать схему</button></div>
+<div class="compareGrid" id="compareGrid"></div>
+<div class="compareBottom"><div class="legend" hidden><span><b>→</b> Подача</span><span><b>←</b> Обратная линия</span></div><button class="red" data-play><svg class="ic"><use href="#play"/></svg>Как это работает <span>0:24</span></button></div>
+</section>
+<section id="film" hidden aria-labelledby="filmTitle">
+<div class="filmHead"><div class="kicker"><i></i>Анимация · 24 секунды</div><h2 id="filmTitle">Как работает теплоснабжение</h2></div>
+<div class="cinema">
+<div id="playerBlock"><div class="player">
+<video id="movie" playsinline preload="none" muted poster="media/station.webp" aria-label="От теплообменника к дому и обратно. Анимация с пояснениями на русском языке."></video>
+<button type="button" id="start" aria-label="Смотреть ролик"><svg class="ic"><use href="#play"/></svg></button>
+</div>
+<div class="movieTools">
+<button id="playPause" class="iconBtn" aria-label="Воспроизвести"><svg class="ic"><use href="#play"/></svg></button>
+<span id="movieClock">0:00</span>
+<input id="timeline" type="range" min="0" max="24" step="0.04" value="0" aria-label="Перемотка ролика">
+<span>0:24</span>
+<button id="fullMovie" class="iconBtn" aria-label="Видео на весь экран"><svg class="ic"><use href="#expand"/></svg></button>
+</div></div>
+<div class="chapters"><h3>Этапы</h3><div id="chapters"></div><a id="saveMovie" class="under" download="Теплоснабжение квартала.mp4" href="media/heat.mp4"><svg class="ic"><use href="#download"/></svg>Скачать MP4</a></div>
+</div>
+<div class="transcript" id="words"></div>
+</section>
+<section class="inspect" id="inspect">
+<h2>Крупным планом</h2>
+<div id="details"></div>
+</section>
+<details id="technical">
+<summary>Что показано на схеме <svg class="ic"><use href="#drop"/></svg></summary>
+<div class="explain">
+<div><h3>От сети до квартиры</h3><p>В центральном тепловом пункте (ЦТП) вода из городской сети передаёт тепло через пластины теплообменника. В другом контуре циркулирует вода системы отопления квартала. От ЦТП она идёт к дому по подающей трубе, отдаёт часть тепла через радиаторы и возвращается по обратной трубе.</p><p>Показана одна ветка сети. Для разреза скрыты часть грунта, стен и перекрытий. Красные стрелки ведут от ЦТП к дому, голубые — обратно. Цвет и скорость подсветки условны. В реальной сети вода движется по обеим трубам одновременно.</p></div>
+<div><h3>Работа инженерного бюро</h3><p>Чтобы оценить возможность подключения, инженеры собирают данные о сети и тепловой нагрузке дома. В расчётной модели проверяют расходы воды и напор. Затем сравнивают варианты подключения и определяют, где может потребоваться реконструкция.</p><p>Это иллюстрация на условном квартале. Размеры труб, состав оборудования и режимы конкретного объекта определяют расчётом.</p></div>
+<div><h3>Материалы для сверки</h3><p class="references"><a href="https://helpeng.ru/public/normdoc/sp-new/sp_124.13330.2012.pdf#page=66" target="_blank" rel="noopener">СП 124.13330.2012 «Тепловые сети» ↗</a><a href="https://www.logika-consortium.ru/engineering/experience/rekonstruktsiya-tstp-2/" target="_blank" rel="noopener">Тепловой пункт в Петербурге ↗</a><a href="https://sibgenco.online/news/element/remonty-novosibirskikh-teplosetey-v-10-foto/" target="_blank" rel="noopener">Ремонт тепловых сетей в фотографиях ↗</a><a href="https://www.politerm.ru/products/thermo/zuluthermo/" target="_blank" rel="noopener">Моделирование режимов сети ↗</a></p></div>
+</div>
+</details>
+</main>
+<footer><span>Теплоснабжение квартала · Эскизы</span><a class="under" id="logos" href="https://moss-sys.github.io/logo/#collection">Все логотипы <svg class="ic"><use href="#external"/></svg></a></footer>
+</div>
+<dialog id="brands" class="popup"><div class="dialogHead"><h2>Выбрать логотип</h2><button class="iconBtn" data-close title="Закрыть" aria-label="Закрыть"><svg class="ic"><use href="#close"/></svg></button></div><div id="brandOptions"></div></dialog>
+<dialog id="send" class="popup"><div class="dialogHead"><h2>Поделиться</h2><button class="iconBtn" data-close aria-label="Закрыть"><svg class="ic"><use href="#close"/></svg></button></div>
+<p id="shareWhat"></p><input id="link" readonly aria-label="Ссылка на текущий вариант"><div class="sendBtns"><button class="red" id="copyLink"><svg class="ic"><use href="#copy"/></svg><span>Скопировать ссылку</span></button><a id="telegram" class="soft" target="_blank" rel="noopener">Telegram <svg class="ic"><use href="#external"/></svg></a></div><p role="status" id="result"></p></dialog>
+<dialog id="zoom" aria-label="Просмотр деталей">
+<div class="zoomTop"><strong id="zoomName"></strong><button class="iconBtn" data-close aria-label="Закрыть"><svg class="ic"><use href="#close"/></svg></button></div>
+<div id="canvasArea"><div id="zoomPicture" class="plate"></div></div>
+<div class="zoomBar">
+<button class="iconBtn" id="prevZ" aria-label="Предыдущий кадр"><svg class="ic flip"><use href="#next"/></svg></button>
+<button class="iconBtn" id="minusZ" aria-label="Уменьшить"><svg class="ic"><use href="#minus"/></svg></button><button id="resetZ" title="Вернуть исходный размер">100%</button><button class="iconBtn" id="plusZ" aria-label="Увеличить"><svg class="ic"><use href="#plus"/></svg></button>
+<button class="iconBtn" id="nextZ" aria-label="Следующий кадр"><svg class="ic"><use href="#next"/></svg></button>
+</div></dialog>
+<noscript>Для сравнения включите JavaScript. <a href="media/evening.webp">Открыть вечерний вид</a> · <a href="media/heat.mp4">Открыть фильм</a></noscript>
+</body></html>
