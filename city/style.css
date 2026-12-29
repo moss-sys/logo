@@ -189,3 +189,12 @@ footer{padding:18px 0 25px;align-items:start;font-size:12px}footer span{max-widt
 #films .runtime .icon{width:15px;height:15px}
 @media(min-width:760px) and (max-width:970px),(max-width:419px){#films .runtime{flex-direction:column;justify-content:center;gap:2px;font-size:12px}#films .runtime .icon{width:19px;height:19px}}
 @media(max-width:395px){#films:has(button:nth-child(4)) b{font-size:15px}#films:has(button:nth-child(4)) button{grid-template-columns:24% 1fr auto;gap:7px;padding:8px}#films:has(button:nth-child(4)) small{font-size:12px}}
+#movies .dialogHead{gap:12px}
+#films:has(a:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#films:has(a:nth-child(4)) a{grid-template-columns:29% 1fr auto;gap:10px;padding:10px}
+#films:has(a:nth-child(4)) b{font-size:17px;line-height:1.15}
+#films:has(a:nth-child(4)) small{font-size:13px;margin-top:4px}
+#films img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:759px){#films:has(a:nth-child(4)){grid-template-columns:1fr;gap:10px}}
+@media(max-width:395px){#films:has(a:nth-child(4)) b{font-size:15px}#films:has(a:nth-child(4)) a{grid-template-columns:24% 1fr auto;gap:7px;padding:8px}#films:has(a:nth-child(4)) small{font-size:12px}}
+@media(max-width:370px){#movies{padding:14px 11px}#movies .dialogHead{margin-bottom:16px;padding:3px 4px}}
