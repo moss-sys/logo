@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инженерные системы города · ГЕНСХЕМА</title><meta name="theme-color" content="#161719">
+<meta name="description" content="Семь инженерных систем на интерактивной карте одного района. Рассмотрите улицу в разрезе, сравните эскизы и посмотрите, как работают городские сети."><meta property="og:type" content="website"><meta property="og:title" content="Инженерные системы города · 3D"><meta property="og:description" content="Выберите красную метку на карте. Посмотрите, что происходит внутри зданий и под улицей."><meta property="og:image" content="https://moss-sys.github.io/logo/city/media/cover.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ef253b' d='M16 1L31 16 16 31 1 16Z'/%3E%3Cpath fill='%23fff' d='M10 19v-8h12v3h-9v5z'/%3E%3C/svg%3E"><link rel="preload" href="media/city.webp?v=3de5e5690a" as="image"><link rel="stylesheet" href="style.css?v=7ec6d180f5"></head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="send" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></symbol>
+<symbol id="r" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="new" viewBox="0 0 24 24"><path d="m5 19 14-14M7 5h12v12"/></symbol>
+<symbol id="d" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8L7 20Z"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5"/></symbol>
+<symbol id="heat" viewBox="0 0 24 24"><path d="M6 3.5c-5 7.5 5 9.5 0 17m6-17c-5 7.5 5 9.5 0 17m6-17c-5 7.5 5 9.5 0 17"/></symbol>
+<symbol id="water" viewBox="0 0 24 24"><path d="M12 2C10 6 4.5 10 4.5 14a7.5 7.5 0 0 0 15 0C19.5 10 14 6 12 2Zm-4 12q0 3 3.2 4"/></symbol>
+<symbol id="sewer" viewBox="0 0 24 24"><path d="M4 3v6a5 5 0 0 0 5 5h6M10 3v5h5M2 3h10m3 3v10M3 20q2.5-2 5 0t5 0t5 0l3-.8M18 11q2 1 2 4"/></symbol>
+<symbol id="rain" viewBox="0 0 24 24"><path d="M6 13a4 4 0 0 1-1-8 6.5 6.5 0 0 1 12 1 3.5 3.5 0 0 1 1 7ZM9 16l-2 4m7-4-2 5m7-5-2 4"/></symbol>
+<symbol id="gas" viewBox="0 0 24 24"><path d="M12 2q2 5-2 9L7 7c1 3-3 5-3 8a8 7 0 0 0 16 0q0-7-8-13ZM9.7 21q-2.2-3 3-7 3.6 4 1.6 7"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M14 2 3.5 14H11l-1 8 10.5-12H13z"/></symbol>
+<symbol id="waste" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+<symbol id="city" viewBox="0 0 24 24"><path d="M3 21V10h7m0 11V3h10v18M1 21h22M14 8h2m-2 4h2m-2 4h2"/></symbol>
+</defs></svg>
+<div class="wrap"><header>
+<button class="brand" id="brand" aria-haspopup="dialog" aria-label="Выбрать логотип"></button>
+<nav aria-label="Просмотр"><a href="#map" data-mode="map">Карта района</a><a href="#all" data-mode="all">Все сцены</a><a href="#pair" data-mode="pair">Сравнение</a></nav>
+<div class="topActions"><button class="films" aria-haspopup="dialog"><svg class="icon"><use href="#play"/></svg>Анимации</button><button class="send" aria-label="Поделиться" aria-haspopup="dialog" title="Поделиться"><svg class="icon"><use href="#send"/></svg></button></div></header>
+<main>
+<section id="map" aria-labelledby="mainTitle">
+<div class="board"><div class="cityArt" id="cityArt"><img id="cityImage" alt="Жилой район в разрезе. Выберите метку на плане." width="1920" height="1080">
+<svg class="leaders" viewBox="0 0 1920 1080" aria-hidden="true"></svg><div id="pins"></div>
+</div></div>
+<div class="hero"><p class="eyebrow">Инженерное бюро</p><h1 id="mainTitle">Инженерные<br>системы города</h1>
+<p class="intro">Семь направлений на примере <br>одного жилого района</p>
+<a class="primary" href="#all">Все направления <svg class="icon"><use href="#r"/></svg></a>
+</div>
+<div class="tip"><span class="tipIcon">+</span>Выберите метку на карте</div></section>
+<section id="all" hidden><div class="topline"><h2>Все сцены</h2><a href="#pair" class="textLink">Сравнить две <svg class="icon"><use href="#r"/></svg></a></div>
+<div class="grid" id="grid"></div></section>
+<section id="pair" hidden><div class="topline"><h2>Сравнение</h2><div class="seg" role="group" aria-label="Расположение"><button id="side" aria-pressed="true">Рядом</button><button id="over" aria-pressed="false">Наложить</button></div></div>
+<div id="presets" role="group" aria-label="Готовые пары">
+<button data-pair="heat water">Тепло и вода</button>
+<button data-pair="heatpm waterpm">Вечерние сети</button>
+<button data-pair="dry rain">До и во время дождя</button>
+<button data-pair="off on">Уличное освещение</button>
+</div>
+<div id="selectors"></div>
+<div id="sides"></div><div id="slider" hidden>
+<img class="bottom" alt=""><img class="top" alt=""><div class="rule"><span>↔</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="Граница двух изображений"></div>
+<div class="pairHelp"><span id="pairTip"></span><button id="swap" class="textLink">Поменять местами <span>⇄</span></button></div></section>
+</main><footer><span>Вымышленный район <b>·</b> Эскизы для обсуждения</span><button id="brandPick">Сменить логотип <svg class="icon"><use href="#new"/></svg></button></footer>
+</div>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="detailTop"><div><small id="sort"></small><h2 id="detailTitle"></h2></div><div class="detailBtns"><button class="send" aria-label="Поделиться" aria-haspopup="dialog" title="Поделиться"><svg class="icon"><use href="#send"/></svg></button><button id="zoomBtn" title="Увеличить" aria-label="Увеличить"><svg class="icon"><use href="#zoom"/></svg></button><button data-close title="Закрыть" aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button></div></div>
+<div id="photo"><img alt="" id="scenePicture"></div>
+<div id="player" hidden><div class="movieFrame">
+<video id="watch" playsinline preload="none" muted tabindex="0"></video><p id="fileWarning" role="status" hidden></p>
+</div><div class="transport">
+<button id="playKey" title="Воспроизвести" aria-label="Воспроизвести"><svg class="icon"><use href="#play"/></svg></button>
+<time id="elapsed">0:00</time><input type="range" min="0" max="1" value="0" step="0.04" id="seek" aria-label="Перемотка">
+<time id="length">–:––</time>
+<button id="wide" title="Во весь экран" aria-label="Во весь экран"><svg class="icon"><use href="#zoom"/></svg></button>
+</div></div>
+<div class="detailBottom"><div class="pager"><button id="prev" title="Назад" aria-label="Предыдущая сцена"><svg class="icon rot"><use href="#r"/></svg></button><button id="next" title="Вперёд" aria-label="Следующая сцена"><svg class="icon"><use href="#r"/></svg></button></div><p id="description"></p><div class="detailActions"><button id="shortCut" class="textLink" hidden>Обзор без подписей</button><a id="more" target="_blank" rel="noopener" class="textLink">Подробнее <svg class="icon"><use href="#new"/></svg></a>
+<button id="openMovie" type="button" class="primary">Смотреть ролик</button></div></div></dialog>
+<dialog class="small" id="logos" aria-labelledby="logoTitle"><div class="dialogHead"><h2 id="logoTitle">Выберите логотип</h2><button data-close aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button></div><div class="brandList"></div></dialog>
+<dialog class="small" id="movies" aria-labelledby="movieTitle"><div class="dialogHead"><h2 id="movieTitle">Анимации</h2><button data-close aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button></div><div id="films"></div><p id="filmsNote"></p></dialog>
+<dialog class="small" id="shareBox" aria-labelledby="shareTitle">
+<div class="dialogHead"><h2 id="shareTitle">Поделиться</h2><button data-close aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button></div>
+<p id="shareLabel"></p><input readonly id="shareLink" aria-label="Ссылка на страницу"><div class="copyBar"><button class="primary" id="copyBtn">Скопировать ссылку</button><a id="tg" class="textLink" target="_blank" rel="noopener">Telegram <svg class="icon"><use href="#new"/></svg></a></div>
+<p id="copyStatus" role="status"></p></dialog>
+<script src="../identity.js"></script><script src="overview.js?v=9f09072b57"></script>
+</body></html>
