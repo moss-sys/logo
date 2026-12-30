@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Инженерные системы города · ГЕНСХЕМА</title><meta name="theme-color" content="#161719">
-<meta name="description" content="Семь инженерных систем на интерактивной карте одного района. Рассмотрите улицу в разрезе, сравните эскизы и посмотрите, как работают городские сети."><meta property="og:type" content="website"><meta property="og:title" content="Инженерные системы города · 3D"><meta property="og:description" content="Выберите красную метку на карте. Посмотрите, что происходит внутри зданий и под улицей."><meta property="og:image" content="https://moss-sys.github.io/logo/city/media/cover.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ef253b' d='M16 1L31 16 16 31 1 16Z'/%3E%3Cpath fill='%23fff' d='M10 19v-8h12v3h-9v5z'/%3E%3C/svg%3E"><link rel="preload" href="media/city.webp?v=9f581e2841" as="image"><link rel="stylesheet" href="style.css?v=18726c1214"></head>
+<meta name="description" content="Семь инженерных систем на интерактивной карте одного района. Рассмотрите улицу в разрезе, сравните эскизы и посмотрите, как работают городские сети."><meta property="og:type" content="website"><meta property="og:title" content="Инженерные системы города · 3D"><meta property="og:description" content="Выберите красную метку на карте. Посмотрите, что происходит внутри зданий и под улицей."><meta property="og:image" content="https://moss-sys.github.io/logo/city/media/cover.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ef253b' d='M16 1L31 16 16 31 1 16Z'/%3E%3Cpath fill='%23fff' d='M10 19v-8h12v3h-9v5z'/%3E%3C/svg%3E"><link rel="preload" href="media/city.webp?v=9f581e2841" as="image"><link rel="stylesheet" href="style.css?v=dfe835cdf1"></head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="send" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></symbol>
@@ -56,12 +56,16 @@
 <div id="photo"><img alt="" id="scenePicture"></div>
 <div id="views" hidden><div id="angles" role="group" aria-label="Ракурсы"></div>
 <label class="anglePick"><span id="angleCount"></span><span class="pick"><select id="angleMobile" aria-label="Выберите ракурс"></select><svg class="icon"><use href="#d"/></svg></span></label></div>
-<div id="player" hidden><div class="movieFrame">
+<div id="player" hidden><div class="portrait-title" aria-hidden="true"></div><div class="movieFrame">
 <video id="watch" playsinline preload="none" muted tabindex="0"></video><p id="fileWarning" role="status" hidden></p>
-</div><div class="transport">
+</div><div class="portrait-copy" aria-hidden="true"><p></p><ul hidden></ul></div>
+<div class="portrait-steps"><button data-shift="-1"><svg class="icon rot"><use href="#r"/></svg> Назад</button><button data-shift="0">Ещё раз</button><button data-shift="1">Дальше <svg class="icon"><use href="#r"/></svg></button></div>
+<div class="transport">
 <button id="playKey" title="Воспроизвести" aria-label="Воспроизвести"><svg class="icon"><use href="#play"/></svg></button>
 <time id="elapsed">0:00</time><input type="range" min="0" max="1" value="0" step="0.04" id="seek" aria-label="Перемотка">
 <time id="length">–:––</time>
+<button type="button" id="ending" title="Перейти к итогам работы" aria-label="Перейти к итогам работы" hidden>Итоги</button>
+<label class="pace"><select id="pace" aria-label="Скорость воспроизведения" title="Скорость воспроизведения"><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
 <button id="wide" title="Во весь экран" aria-label="Во весь экран"><svg class="icon"><use href="#zoom"/></svg></button>
 </div></div>
 <div class="detailBottom"><div class="pager"><button id="prev" title="Назад" aria-label="Предыдущая сцена"><svg class="icon rot"><use href="#r"/></svg></button><button id="next" title="Вперёд" aria-label="Следующая сцена"><svg class="icon"><use href="#r"/></svg></button></div><p id="description" aria-live="polite" aria-atomic="true"></p><div class="detailActions"><button id="shortCut" class="textLink" hidden>Обзор без подписей</button><a id="more" target="_blank" rel="noopener" class="textLink">Подробнее <svg class="icon"><use href="#new"/></svg></a>
@@ -79,5 +83,5 @@
 <div class="dialogHead"><h2 id="shareTitle">Поделиться</h2><button data-close aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button></div>
 <p id="shareLabel"></p><input readonly id="shareLink" aria-label="Ссылка на страницу"><div class="copyBar"><button class="primary" id="copyBtn">Скопировать ссылку</button><a id="tg" class="textLink" target="_blank" rel="noopener">Telegram <svg class="icon"><use href="#new"/></svg></a></div>
 <p id="copyStatus" role="status"></p></dialog>
-<script src="../identity.js"></script><script src="overview.js?v=b6c8e08537"></script>
+<script src="../identity.js"></script><script src="overview.js?v=1681e649d6"></script>
 </body></html>

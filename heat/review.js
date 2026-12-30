@@ -11,15 +11,44 @@ const all=[
 ];
 const samples=all.slice(0,3);
 const chapters=[
- [0,'Теплообменник','Вода городской сети нагревает воду в контуре квартала. Металлические пластины разделяют эти потоки.'],
- [4,'Подача к дому','По подающему трубопроводу нагретая вода идёт под улицей к узлу ввода в подвале дома.'],
- [8.5,'В квартире','Вода проходит через радиатор и отдаёт часть тепла воздуху и поверхностям комнаты.'],
- [12.5,'Обратная линия','Охлаждённая вода возвращается в тепловой пункт. Насосы поддерживают непрерывную циркуляцию.'],
- [16.5,'Проверка сети','Инженеры добавляют нагрузку нового дома в модель и проверяют расход воды и располагаемый напор.'],
- [20,'Схема теплоснабжения','Инженеры сравнивают варианты подключения и отмечают на схеме участки, где нужна реконструкция.']
+ [
+  0.0,
+  "Теплообменник",
+  "Вода городской сети нагревает воду в контуре квартала. Металлические пластины разделяют эти потоки."
+ ],
+ [
+  6.0,
+  "Подача к дому",
+  "По подающему трубопроводу нагретая вода идёт под улицей к узлу ввода в подвале дома."
+ ],
+ [
+  12.75,
+  "В квартире",
+  "Вода проходит через радиатор и отдаёт часть тепла воздуху и поверхностям комнаты."
+ ],
+ [
+  18.75,
+  "Обратная линия",
+  "Охлаждённая вода возвращается в тепловой пункт. Насосы поддерживают непрерывную циркуляцию."
+ ],
+ [
+  24.75,
+  "Проверка сети",
+  "Инженеры добавляют нагрузку нового дома в модель и проверяют расход воды и располагаемый напор."
+ ],
+ [
+  30.0,
+  "Схема теплоснабжения",
+  "Инженеры сравнивают варианты подключения и отмечают на схеме участки, где нужна реконструкция."
+ ],
+ [
+  36.0,
+  "Итоги работы",
+  "Сравниваем варианты и отмечаем, какие участки сети нужно обновить."
+ ]
 ];
 const library=window.HEAT_MEDIA||{};
-const urlFor=(base)=>library[base]||'media/'+base+'?rev=3e976958a3';
+const urlFor=(base)=>library[base]||'media/'+base+'?rev=30b7bc1f54';
 const img=i=>urlFor(all[i][0]+'.webp');
 const publicURL='https://moss-sys.github.io/logo/heat/';
 const params=new URLSearchParams(location.search);
@@ -78,7 +107,7 @@ function renderGallery(){
  $('#compareGrid').innerHTML=samples.map(item).join('');
  $('#details').innerHTML=all.slice(3).map((r,i)=>item(r,i+3)).join('');
  $('#brandOptions').innerHTML=ids.map(id=>'<button data-logo="'+id+'" aria-pressed="false">'+Identity.logo(id,'dark')+'<span>'+Identity.variants[id].title+'</span></button>').join('');
- $('#chapters').innerHTML=chapters.map(([sec,title],i)=>'<button data-step="'+i+'"><span>0:'+pad(Math.floor(sec))+'</span>'+title+'</button>').join('');
+ $('#chapters').innerHTML=chapters.map(([sec,title],i)=>'<button data-step="'+i+'"><span>0:'+pad(Math.floor(sec))+(sec%1?','+String(Math.round(sec%1*100)).padStart(2,'0').replace(/0$/,''):'')+'</span>'+title+'</button>').join('');
 }
 function changeVariant(id){
  variant=id;$('#brand').innerHTML=Identity.logo(id,'dark');
@@ -126,7 +155,7 @@ function changeTab(next,scroll=true){
 let current=-1;
 function showCue(t){
  const i=chapters.reduce((n,a,idx)=>a[0]<=t?idx:n,0);
- if(i===current)return;current=i;
+ if(i===current)return;current=i;screenNotes(i);
  $('#words').textContent=chapters[i][2];
  $$('[data-step]').forEach((el,k)=>{el.classList.toggle('active',k===i);if(k===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
 }
@@ -136,7 +165,7 @@ async function runMovie(sec){
  if(typeof sec==='number'){movie.currentTime=sec;showCue(sec)}
  else if(movie.ended)movie.currentTime=0;
  $('#start').hidden=true;movie.controls=false;
- try{await movie.play()}catch{movie.controls=true;$('#start').hidden=true}
+ try{await movie.play()}catch{movie.controls=false;$('#start').hidden=true;playerState()}
 }
 movie.controls=false;
 movie.addEventListener('timeupdate',()=>showCue(movie.currentTime));
@@ -145,12 +174,12 @@ movie.addEventListener('playing',()=>{$('#start').hidden=true;movie.controls=fal
 const playBtn=$('#playPause'),slider=$('#timeline'),block=$('#playerBlock');
 function track(){
  const t=movie.currentTime||0;
- slider.value=t;slider.style.setProperty('--played',(t/24*100)+'%');
- $('#movieClock').textContent='0:'+pad(Math.floor(t));
+ slider.value=t;slider.style.setProperty('--played',(t/Number(slider.max)*100)+'%');
+ $('#movieClock').textContent='0:'+pad(Math.floor(t));slider.setAttribute('aria-valuetext','0:'+pad(Math.floor(t))+' из 0:'+slider.max);
 }
 function playerState(){
  playBtn.innerHTML=icon(movie.paused?'play':'pause');
- playBtn.setAttribute('aria-label',movie.paused?'Воспроизвести':'Пауза');
+ playBtn.setAttribute('aria-label',movie.ended?'Сначала':movie.paused?'Воспроизвести':'Пауза');
 }
 function playback(){
  if(movie.paused)runMovie();else movie.pause();
@@ -162,18 +191,68 @@ slider.onpointerdown=()=>{resumeOnSeek=!movie.paused;movie.pause()};
 slider.oninput=()=>{$('#start').hidden=true;movie.currentTime=Number(slider.value);showCue(movie.currentTime);track()};
 slider.onchange=()=>{if(resumeOnSeek)runMovie();resumeOnSeek=false};
 slider.onpointercancel=()=>{resumeOnSeek=false};
+const rateFilm=$('#paceFilm');
+function setFilmRate(){movie.playbackRate=Number(rateFilm.value)}
+rateFilm.addEventListener('change',setFilmRate);
+movie.addEventListener('loadedmetadata',setFilmRate);
+slider.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ e.preventDefault();
+ slider.value=String(Math.max(0,Math.min(Number(slider.max),movie.currentTime+(e.key==='ArrowRight'?1:-1))));
+ slider.oninput();
+});
 playBtn.onclick=movie.onclick=playback;
-$('#fullMovie').onclick=async()=>{
+const closingBenefit="Схема подключения и перечень работ на сети";
+/* На телефоне сохраняем крупный текст и управление, даже если API полного экрана недоступен. */
+const fullFilm=$('#fullMovie');
+const isCinema=()=>document.fullscreenElement||document.webkitFullscreenElement||block.classList.contains('large-mode');
+function screenName(){
+ fullFilm.setAttribute('aria-label',isCinema()?'Выйти из полноэкранного режима':'Видео на весь экран');
+}
+function insideFrame(on){
+ block.classList.toggle('large-mode',on);
+ document.documentElement.classList.toggle('cinema-on',on);
+ for(const el of $$('body a,body button,body input,body select,body summary')){
+  if(block.contains(el))continue;
+  if(on){if(!el.inert){el.inert=true;el.dataset.dimmed='on'}}
+  else if(el.dataset.dimmed==='on'){el.inert=false;delete el.dataset.dimmed}
+ }
+ screenName();
+ fullFilm.focus({preventScroll:true});
+}
+fullFilm.onclick=async()=>{
+ if(block.classList.contains('large-mode')){insideFrame(false);return}
  try{
-  if(document.fullscreenElement){await document.exitFullscreen();return}
-  if(block.requestFullscreen){await block.requestFullscreen();return}
-  if(movie.webkitEnterFullscreen){movie.webkitEnterFullscreen();return}
-  window.open(movie.src,'_blank','noopener');
- }catch{if(movie.webkitEnterFullscreen)movie.webkitEnterFullscreen();else movie.controls=true}
+  if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else if(block.requestFullscreen||block.webkitRequestFullscreen)await (block.requestFullscreen||block.webkitRequestFullscreen).call(block);
+  else insideFrame(true);
+ }catch{if(!isCinema())insideFrame(true)}
 };
-document.addEventListener('fullscreenchange',()=>$('#fullMovie').setAttribute('aria-label',document.fullscreenElement?'Выйти из полноэкранного режима':'Видео на весь экран'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&block.classList.contains('large-mode')){e.preventDefault();insideFrame(false)}});
+document.addEventListener('fullscreenchange',screenName);
+document.addEventListener('webkitfullscreenchange',screenName);
+for(const b of $$('[data-move-cue]')){
+ b.addEventListener('click',()=>{const item=chapters[Math.max(0,current)+Number(b.dataset.moveCue)];if(item)runMovie(item[0])});
+}
+function screenNotes(i){
+ const final=i===chapters.length-1,inside=$('#noteFilm');
+ $('#noteTitle').textContent=chapters[i][1];
+ $('#noteBody').textContent=final?closingBenefit:chapters[i][2];
+ $('#notePoints').hidden=!final;
+ $('[data-move-cue="-1"]').disabled=i===0;
+ $('[data-move-cue="1"]').disabled=final;
+ inside.scrollTop=0;
+}
+movie.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();playback()}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){
+  e.preventDefault();if(!movie.readyState)return;
+  movie.currentTime=Math.max(0,Math.min(movie.duration,movie.currentTime+(e.code==='ArrowRight'?3:-3)));
+ }
+});
 
-movie.addEventListener('ended',()=>{$('#start').hidden=false;movie.controls=false});
+movie.addEventListener('ended',()=>{$('#start').hidden=true;movie.controls=false;showCue(movie.duration);track()});
 movie.addEventListener('error',()=>{$('#words').textContent='Если браузер не воспроизводит ролик, откройте файл MP4.'});
 function share(){
  if(!movie.paused)movie.pause();

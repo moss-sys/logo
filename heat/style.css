@@ -95,5 +95,41 @@ dialog::backdrop{background:#090a0dce;backdrop-filter:blur(8px)}
 @media(max-width:670px){.movieTools{gap:9px;padding-block:4px}.movieTools .iconBtn{width:28px}.transcript{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.withScheme .stream{animation:none}}
 
-@media(max-width:960px){#playerBlock:not(:fullscreen) .player{aspect-ratio:1920/934}#playerBlock:not(:fullscreen) .player #movie{object-fit:cover;object-position:top center}}
+
 @media(min-width:1350px){.transcript{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#timeline{min-width:40px}
+#paceFilm{font:inherit;min-height:36px;border:0;color:white;background:transparent;appearance:none;border-radius:4px;padding-inline:5px;text-align:center;cursor:pointer}
+#paceFilm option{background:white;color:#1b1b1c}
+#paceFilm:hover{background:#393f45}
+@media(max-width:460px){.movieTools{gap:7px}#paceFilm{padding:0 2px;width:43px}#playerBlock:fullscreen .movieTools{padding-inline:0}}
+@media(max-width:365px){.movieTools{gap:5px;font-size:12px}.movieTools .iconBtn{width:26px}}
+/* Время глав */
+.chapters button span{width:3.85em;min-width:3.85em;flex-shrink:0;text-align:left;white-space:nowrap;letter-spacing:-.02em}
+.chapters button{text-align:left;line-height:1.26}
+/* Крупные подсказки для обеих страниц квартала */
+#noteFilm,#noteTitle,#noteKeys,#notePoints[hidden]{display:none}
+#playerBlock:not(:is(:fullscreen,:-webkit-full-screen,.large-mode)) .player{aspect-ratio:16/9}
+#playerBlock #movie{object-fit:contain;object-position:center}
+#movie:focus-visible,#noteKeys button:focus-visible{outline:2px solid white;outline-offset:-2px}
+html.cinema-on{overflow:hidden}
+#playerBlock.large-mode{position:fixed;inset:0;z-index:90;width:100vw;height:100dvh}
+#playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode){display:flex;background:#101316;align-items:stretch;justify-content:center;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:0}
+#playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode) .player{margin:0;width:100%;height:auto;flex:1;min-height:0;aspect-ratio:auto;border-radius:0}
+#playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode) .movieTools{flex-shrink:0;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left))}
+@media(orientation:portrait){
+ #playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode){justify-content:start}
+ #playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode) .player{flex:0 0 auto;aspect-ratio:16/9;max-height:43dvh}
+ #playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode) #noteTitle{display:block;color:white;padding:clamp(14px,4vh,46px) 5vw;font-size:clamp(19px,5.6vw,35px);line-height:1.04;font-weight:550;letter-spacing:-.03em}
+ #playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode) #noteFilm{flex:1;display:block;padding:clamp(14px,3.8vh,52px) 5vw;color:#fff;overflow:auto;min-height:0;font-size:clamp(17px,5vw,26px);line-height:1.26;letter-spacing:-.016em}
+ #notePoints{list-style:none;padding:0;display:grid;gap:.56em;margin:1.07em 0 0;color:#d4d7da;font-size:.88em}
+ #notePoints li{padding-left:1em;position:relative}
+ #notePoints li:before{content:'';position:absolute;top:.59em;left:0;width:.55em;height:2px;background:#ff4d59}
+}
+@media(orientation:portrait) and (min-height:600px){
+ #playerBlock:is(:fullscreen,:-webkit-full-screen,.large-mode) #noteKeys{display:flex;align-items:center;justify-content:space-between;padding:4px 5vw;border-bottom:1px solid #fff3;gap:8px;flex-shrink:0}
+ #noteKeys button{background:transparent;color:#fff;min-height:44px;font-size:clamp(14px,4vw,19px);font-weight:500;cursor:pointer}
+ #noteKeys button:disabled{opacity:.42;cursor:default}
+ #noteKeys button:hover:not(:disabled){color:#ff6872}
+}
+
+#playerBlock>.player{order:0}

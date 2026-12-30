@@ -11,10 +11,10 @@
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
 <title>Водоснабжение квартала · Эскизы</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23df2430' d='M16 0 32 16 16 32 0 16Z'/%3E%3Cpath fill='white' d='M7 16 16 7 25 16 21 20 16 15 11 20Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?rev=1a044e3fd8">
+<link rel="stylesheet" href="style.css?rev=cf4424b9d5">
 <script src="../identity.js?rev=14dbf960e1" defer></script>
 <script src="axes.js?rev=4060e3e844" defer></script>
-<script src="review.js?rev=9bb30c583f" defer></script>
+<script src="review.js?rev=20d7c54148" defer></script>
 <script src="../networks.js?rev=3e90aeb410" defer></script>
 </head>
 <body>
@@ -50,7 +50,7 @@
 </div>
 <div class="sideControls">
 <div class="picks" id="picks" role="group" aria-label="Выбрать ракурс"></div>
-<button class="red playMain" data-play><svg class="ic"><use href="#play"/></svg>Как это работает<span>0:24</span></button><button class="under toPressure" data-go-pressure type="button">Сравнить напор <svg class="ic"><use href="#arrow"/></svg></button>
+<button class="red playMain" data-play><svg class="ic"><use href="#play"/></svg>Как это работает<span>0:47</span></button><button class="under toPressure" data-go-pressure type="button">Сравнить напор <svg class="ic"><use href="#arrow"/></svg></button>
 </div>
 <div class="viewer">
 <div class="framebar">
@@ -68,23 +68,26 @@
 <section id="compare" hidden>
 <div class="topline"><div><div class="kicker"><i></i>Один квартал</div><h2>Сравнение ракурсов</h2></div><button class="toggle" aria-pressed="false" data-scheme><i></i>Показать схему</button></div>
 <div class="compareGrid" id="compareGrid"></div>
-<div class="compareBottom"><div class="legend" hidden><span><b>→</b> К дому</span><span class="sub"><b>↖</b> Дальше по сети</span></div><button class="red" data-play><svg class="ic"><use href="#play"/></svg>Как это работает <span>0:24</span></button></div>
+<div class="compareBottom"><div class="legend" hidden><span><b>→</b> К дому</span><span class="sub"><b>↖</b> Дальше по сети</span></div><button class="red" data-play><svg class="ic"><use href="#play"/></svg>Как это работает <span>0:47</span></button></div>
 </section>
 <section id="film" hidden aria-labelledby="filmTitle">
-<div class="filmHead"><div class="kicker"><i></i>Анимация · 24 секунды</div><h2 id="filmTitle">Как вода попадает в дом</h2></div>
+<div class="filmHead"><div class="kicker"><i></i>Анимация · 47 секунд</div><h2 id="filmTitle">Как вода попадает в дом</h2></div>
 <div class="cinema">
-<div id="playerBlock"><div class="player">
-<video id="movie" playsinline preload="none" muted poster="media/pump.webp?rev=65fc8f8a28" aria-label="Путь холодной воды от насосной до крана в квартире. Анимация с пояснениями на русском языке."></video>
+<div id="playerBlock"><div aria-hidden="true" id="noteTitle"></div><div class="player">
+<video id="movie" tabindex="0" playsinline preload="none" muted poster="media/pump.webp?rev=5beca36229" aria-label="Путь холодной воды от насосной до крана в квартире. Анимация с пояснениями на русском языке."></video>
 <button type="button" id="start" aria-label="Смотреть ролик"><svg class="ic"><use href="#play"/></svg></button>
 </div>
+<div id="noteFilm" aria-hidden="true"><div id="noteBody"></div><ul id="notePoints" hidden><li>Рассчитываем расход воды в час пик</li><li>Проверяем напор на верхнем этаже</li><li>Сравниваем точки подключения</li></ul></div>
+<div id="noteKeys"><button type="button" data-move-cue="-1">← Назад</button><button type="button" data-move-cue="0">Ещё раз</button><button type="button" data-move-cue="1">Дальше →</button></div>
 <div class="movieTools">
 <button id="playPause" class="iconBtn" aria-label="Воспроизвести"><svg class="ic"><use href="#play"/></svg></button>
 <span id="movieClock">0:00</span>
-<input id="timeline" type="range" min="0" max="24" step="0.04" value="0" aria-label="Перемотка ролика" title="Перемотка">
-<span>0:24</span>
+<input id="timeline" type="range" min="0" max="47" step="0.01" value="0" aria-label="Перемотка ролика" title="Перемотка">
+<span>0:47</span>
+<select id="paceFilm" aria-label="Скорость воспроизведения" title="Скорость воспроизведения"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
 <button id="fullMovie" class="iconBtn" aria-label="Видео на весь экран"><svg class="ic"><use href="#expand"/></svg></button>
 </div></div>
-<div class="chapters"><h3>Этапы</h3><div id="chapters"></div><a id="saveMovie" class="under" download="Водоснабжение квартала.mp4" href="media/water.mp4?rev=65fc8f8a28"><svg class="ic"><use href="#download"/></svg>Скачать MP4</a></div>
+<div class="chapters"><h3>Этапы</h3><div id="chapters"></div><a id="saveMovie" class="under" download="Водоснабжение квартала.mp4" href="media/water.mp4?rev=5beca36229"><svg class="ic"><use href="#download"/></svg>Скачать MP4</a></div>
 </div>
 <div class="transcript" id="words" aria-live="polite"></div><button class="under toPressure" data-go-pressure type="button">Сравнить напор <svg class="ic"><use href="#arrow"/></svg></button>
 </section>
@@ -150,5 +153,5 @@
 <button class="iconBtn" id="minusZ" aria-label="Уменьшить"><svg class="ic"><use href="#minus"/></svg></button><button id="resetZ" title="Вернуть исходный размер">100%</button><button class="iconBtn" id="plusZ" aria-label="Увеличить"><svg class="ic"><use href="#plus"/></svg></button>
 <button class="iconBtn" id="nextZ" aria-label="Следующий кадр"><svg class="ic"><use href="#next"/></svg></button>
 </div></dialog>
-<noscript>Для сравнения включите JavaScript. <a href="media/evening.webp?rev=65fc8f8a28">Открыть вечерний вид</a> · <a href="media/water.mp4?rev=65fc8f8a28">Открыть фильм</a></noscript>
+<noscript>Для сравнения включите JavaScript. <a href="media/evening.webp?rev=5beca36229">Открыть вечерний вид</a> · <a href="media/water.mp4?rev=5beca36229">Открыть фильм</a></noscript>
 </body></html>
