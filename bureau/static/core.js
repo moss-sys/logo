@@ -8,15 +8,7 @@ const {topics,assets,titles,extras,clients,curves}=data,ids=Object.keys(topics)
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)
 const ico=name=>`<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const base=new URL('.',document.currentScript.src)
-const sign=new URL(location.href).searchParams.get('sign')
-const variant=/^g[1-4]$/.test(sign)?sign:'g1'
-if(variant!=='g1'){
- for(const tag of all('[data-logo]'))tag.src=new URL(variant+'-'+tag.dataset.logo+'.svg',base)
- $('#icon').href=new URL(variant+'-light-mark.svg',base)
-}
-for(const a of all('[data-report]'))a.href=data.report[variant]
-for(const a of all('[data-overview]'))a.href=data.overview[variant]
+const variant=document.documentElement.dataset.sign||'g1'
 const selectedPage=document.documentElement.dataset.view
 const locallink=location.protocol==='file:'
 function urlFor(h){

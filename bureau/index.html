@@ -8,6 +8,19 @@
 <meta property="og:image" content="https://moss-sys.github.io/logo/bureau/static/overview-social.jpg?v=e6041ea27ff2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link id="icon" rel="icon" type="image/svg+xml" href="static/g1-light-mark.svg?v=0fccc7b9fb1d">
+<script>
+(()=>{
+ const root=document.documentElement,q=new URLSearchParams(location.search),key=q.get('sign')
+ root.dataset.sign=/^g[1-4]$/.test(key)?key:'g1'
+ document.getElementById('icon').href=({"g1":"static/g1-light-mark.svg?v=0fccc7b9fb1d","g2":"static/g2-light-mark.svg?v=99924a169a4a","g3":"static/g3-light-mark.svg?v=74745863eb1f","g4":"static/g4-light-mark.svg?v=32b6afe30bf6"})[root.dataset.sign]
+ document.addEventListener('load',event=>{
+  const img=event.target
+  if(img instanceof HTMLImageElement&&img.naturalWidth)img.classList.add('painted')
+ },true)
+ if(root.dataset.sign!=='g1'||q.get('screen')==='m')root.setAttribute('data-switching','')
+})()
+</script>
+<style>html[data-sign] [data-logo]:not([data-selected]),html[data-switching] :is(#name,#stamp,[data-proposal] figure){visibility:hidden}</style>
 <link rel="stylesheet" href="static/core.css?v=0b07cc7e4f83"><link rel="stylesheet" href="static/choose.css?v=bf68597f7dec">
 <title>ГЕНСХЕМА — три версии сайта</title></head>
 <body>
@@ -97,5 +110,29 @@
 </dialog>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <script id="review-data" type="application/json">{"base":"https://moss-sys.github.io/logo/bureau/","pics":{"g1":{"logo":"static/g1-light.svg?v=d9f00687fc54","favicon":"static/g1-light-mark.svg?v=0fccc7b9fb1d","city":{"m":"static/look-city-g1-m.webp?v=f381d77547e3","w":"static/look-city-g1-w.webp?v=afe492b58b82"},"office":{"m":"static/look-office-g1-m.webp?v=9b6c97ba2f1f","w":"static/look-office-g1-w.webp?v=d575da69a9f8"},"depth":{"m":"static/look-depth-g1-m.webp?v=8b7e4baeb2d7","w":"static/look-depth-g1-w.webp?v=9b58fae0b9d8"}},"g2":{"logo":"static/g2-light.svg?v=930e65846144","favicon":"static/g2-light-mark.svg?v=99924a169a4a","city":{"m":"static/look-city-g2-m.webp?v=0d963498ca29","w":"static/look-city-g2-w.webp?v=16a5c1f9e882"},"office":{"m":"static/look-office-g2-m.webp?v=fa4cf45dc2d4","w":"static/look-office-g2-w.webp?v=4f03f0e90614"},"depth":{"m":"static/look-depth-g2-m.webp?v=a41251178c26","w":"static/look-depth-g2-w.webp?v=6fc84787d093"}},"g3":{"logo":"static/g3-light.svg?v=d5abf02347d2","favicon":"static/g3-light-mark.svg?v=74745863eb1f","city":{"m":"static/look-city-g3-m.webp?v=ca65e05c48e4","w":"static/look-city-g3-w.webp?v=b0c77b80aaa6"},"office":{"m":"static/look-office-g3-m.webp?v=727f25d9a6d1","w":"static/look-office-g3-w.webp?v=ee50c4c61d22"},"depth":{"m":"static/look-depth-g3-m.webp?v=fa9237a2f2c4","w":"static/look-depth-g3-w.webp?v=bd86a04f9257"}},"g4":{"logo":"static/g4-light.svg?v=8be9502cf4ed","favicon":"static/g4-light-mark.svg?v=32b6afe30bf6","city":{"m":"static/look-city-g4-m.webp?v=60b7b5f8ce2a","w":"static/look-city-g4-w.webp?v=b366008b9bf7"},"office":{"m":"static/look-office-g4-m.webp?v=249214ad40b4","w":"static/look-office-g4-w.webp?v=694a97d02b31"},"depth":{"m":"static/look-depth-g4-m.webp?v=16ef73136ed9","w":"static/look-depth-g4-w.webp?v=75dafd23acf9"}}},"devices":{"w":"Компьютер","m":"Телефон"},"marks":{"g1":"Ромб","g2":"Кварталы","g3":"Азимут","g4":"Слои"},"names":{"city":"Район","office":"Инженерный центр","depth":"Город в разрезе"}}</script>
+<script>
+(()=>{
+ const root=document.documentElement
+ if(!root.hasAttribute('data-switching'))return
+ const {pics,marks,names,devices}=JSON.parse(document.getElementById('review-data').textContent)
+ const id=root.dataset.sign
+ const mode=new URLSearchParams(location.search).get('screen')==='m'?'m':'w'
+ const art=pics[id]
+ for(const name of ['name','stamp'])document.getElementById(name).src=art.logo
+ root.dataset.device=mode
+ for(const x of document.querySelectorAll('[data-mark]'))x.setAttribute('aria-pressed',String(x.dataset.mark===id))
+ for(const x of document.querySelectorAll('[data-size]'))x.setAttribute('aria-pressed',String(x.dataset.size===mode))
+ for(const item of document.querySelectorAll('[data-proposal]')){
+  const key=item.dataset.proposal
+  const p=item.querySelector('img')
+  p.src=art[key][mode]
+  p.alt=names[key]+', '+marks[id]+', '+devices[mode].toLowerCase()
+  for(const a of item.querySelectorAll('[data-open]')){
+   a.href='./'+key+'/'+(location.protocol==='file:'?'index.html':'')+(id==='g1'?'':'?sign='+id)
+  }
+ }
+ root.removeAttribute('data-switching')
+})()
+</script>
 <script src="static/choose.js?v=4c84ee1a0044"></script>
 </body></html>
